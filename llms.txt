@@ -13,6 +13,7 @@ Florian Marin a 15 ans d'expérience en développement logiciel : ex-CTO de Tiim
 ## Guides
 
 - [Faut-il recruter un RevOps ?](https://florianmarin.me/recruter-un-revops/): d'après 10 offres RevOps publiées en France en novembre 2026, 9 lignes sur 11 de la fiche de poste ont une part qu'un agent peut prendre. Ce qu'un agent prend et ce qui reste humain, salaires affichés (45 à 90 k€ brut selon le niveau), délai de recrutement (45 à 75 jours), et quand recruter quand même.
+- [Fiche de poste RevOps : le modèle à copier](https://florianmarin.me/fiche-de-poste-revops/): un modèle de fiche de poste RevOps tiré de 10 offres publiées en France (mission, 11 responsabilités, outils, profil, indicateurs à 90 jours), chaque responsabilité marquée agent, mixte ou humain avec son déclencheur, et la version courte une fois les agents en place.
 
 ## Cas client
 
