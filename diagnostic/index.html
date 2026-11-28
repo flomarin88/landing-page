@@ -125,6 +125,10 @@
   .profile .p-ceil{font-size:17px;font-weight:600;margin:0 0 18px}
   .profile .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13.5px;margin:0 0 22px}
   .profile .meta b{color:var(--text)}
+  .profile .p-fte{margin:0 0 22px;padding:12px 14px;border-radius:10px;background:#2E2A17;border:1px solid #5A4E20;font-size:15px;font-weight:600;color:var(--text)}
+  .profile .p-fte b{color:var(--accent-2)}
+  .trigger{font-size:15px;font-weight:600;margin:0 0 20px;padding-left:12px;border-left:3px solid var(--accent-2)}
+  .proof a{color:var(--accent);font-weight:600}
   .agent{position:relative;overflow:hidden;background:linear-gradient(135deg,#2A1A0F,var(--panel) 70%);border-color:#5A2F0A}
   .agent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
   .agent .eyebrow{color:var(--accent)}
@@ -231,6 +235,7 @@
     <span class="badge">Diagnostic gratuit · 10 questions · 3 minutes</span>
     <h1>Tes équipes saisissent <span class="grad">tout deux fois ?</span></h1>
     <p class="lede">Le problème n'est pas ton CRM. C'est tout ce qui n'y est pas branché. En 10 questions, tu sais où ça fuit et par quoi commencer.</p>
+    <p class="trigger">Chaque copier-coller entre deux outils, c'est une ligne de la fiche de poste de ton futur RevOps.</p>
     <ul class="checks">
       <li>Ton profil, et ce qui te plafonne aujourd'hui</li>
       <li>Ce que la ressaisie te coûte, en euros, avec tes chiffres</li>
@@ -255,7 +260,8 @@
     <div class="card proof">
       <img src="../assets/profile.png" alt="Florian Marin" width="56" height="56">
       <div>
-        <p>Ce sont les questions que je pose en audit. Dans un réseau de ~60 points de vente, la saisie d'une vente est passée de <b>7 min 30 à 40 secondes</b>.</p>
+        <p>Ce sont les questions que je pose en audit. Dans un réseau de ~60 points de vente, j'ai chronométré une matinée : 24 contrats saisis en 3 heures. En septembre, la saisie d'une vente prenait <b>40 secondes</b>. Personne n'avait recruté de RevOps.</p>
+        <p><a href="../recruter-un-revops/">Faut-il recruter un RevOps ? La réponse tâche par tâche →</a></p>
         <p class="who">Florian Marin · 15 ans en software engineering (ex-CTO Tiime, ex-Aircall, ex-Teads)</p>
       </div>
     </div>
@@ -324,6 +330,7 @@
       <div class="p-name" id="rName"></div>
       <p class="p-ceil" id="rCeil"></p>
       <div class="meta"><span>Ton axe le plus faible : <b id="rWeak"></b></span><span>Score global : <b id="rScore"></b></span></div>
+      <p class="p-fte" id="rFteTop"></p>
       <div class="bars" id="rBars"></div>
     </div>
 
@@ -846,6 +853,11 @@ function diagPrompt(r, sizeId, crmId){
     $('rFte').textContent = fte >= 1
       ? "Soit l'équivalent de "+fr1.format(fte)+(fte >= 2 ? ' postes' : ' poste')+" à temps plein (base 35 h), payé"+(fte >= 2 ? 's' : '')+" à recopier."
       : fte > 0 ? "Soit l'équivalent de "+Math.round(fte*100)+" % d'un poste à temps plein (base 35 h), payé à recopier." : '';
+    // Visible avant l'email : le poste à temps plein déjà payé à recopier (le montant en euros reste derrière l'email).
+    var fteTxt = fte >= 1 ? fr1.format(fte)+(fte >= 2 ? ' postes' : ' poste')+' à temps plein' : Math.round(fte*100)+" % d'un poste à temps plein";
+    $('rFteTop').innerHTML = "Avant de recruter un RevOps : tu paies déjà l'équivalent de <b></b> à recopier.";
+    $('rFteTop').querySelector('b').textContent = fteTxt;
+    $('rFteTop').style.display = fte > 0 ? 'block' : 'none';
     var small = SMALL.indexOf(size) >= 0;
     $('finalOffer').style.display = small ? 'none' : 'block';
     $('finalSmall').style.display = small ? 'block' : 'none';

@@ -167,6 +167,7 @@ function diagnosticEmail(d) {
     h3('Ce qui te plafonne') + p(r.profile.ceilText) +
     h3('Où tu en es') + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${mirrors}</table>` +
     p(`Ton point fort : <strong style="color:${TONES.green}">${r.strongest.label} (${r.strongest.pct} %)</strong>.`, 'font-size:14px') +
+    p(`<strong style="color:#FFFFFF">Chaque copier-coller entre deux outils, c'est une ligne de la fiche de poste de ton futur RevOps.</strong> Voilà ce que coûtent ceux de ton équipe.`, `font-size:14px;border-left:3px solid ${C.accent};padding-left:14px`) +
     label('Ce que la ressaisie te coûte', '16px') +
     `<div style="font-family:${FONT};font-size:30px;font-weight:700;color:${C.accent};margin:0 0 6px">${euro(r.annual)} / an</div>` +
     p(`${formula}. Soit ${euro(r.weekly)} chaque semaine, sans compter les deals perdus sur des données en retard.`, 'font-size:14px') +
@@ -198,6 +199,7 @@ ${recipeRow('Il se déclenche quand', r.recette.trigger)}${recipeRow('Ce qu\'il 
     r.axes.map((a) => `- ${a.label} : ${a.pct} % (${a.key === r.weakest.key && r.profileKey !== 'solide' ? 'ton plafond' : a.level.name})`).join('\n') + `\nScore global : ${r.score} / 100`,
     `Ce qui te plafonne\n${r.profile.ceilText}`,
     'Où tu en es\n' + r.mirrors.map((m) => `- ${m}`).join('\n') + `\nTon point fort : ${r.strongest.label} (${r.strongest.pct} %).`,
+    "Chaque copier-coller entre deux outils, c'est une ligne de la fiche de poste de ton futur RevOps. Voilà ce que coûtent ceux de ton équipe.\n" +
     `Ce que la ressaisie te coûte : ${euro(r.annual)} / an (${formula}, soit ${euro(r.weekly)} par semaine).` + (fteLine(r) ? '\n' + fteLine(r) : ''),
     `Ce que ça te coûte de rester comme ça\n${r.profile.cost}\nFais le calcul. ${r.profile.calc}`,
     'Tes 3 priorités\n' + r.profile.prios.map((x, i) => `${i + 1}. ${x.t} : ${x.d}`).join('\n'),
