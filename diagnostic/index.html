@@ -190,6 +190,26 @@
   .restart{display:block;width:100%;margin-top:10px}
   .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;line-height:1.6;font-style:italic}
   .foot a{color:var(--accent);text-decoration:none}
+  /* Partage du profil et comparaison d'équipe */
+  .share .share-lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap}
+  .share-btn{flex:1 1 200px;text-align:center;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14.5px;
+    padding:12px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--bg);text-decoration:none}
+  .share-btn.alt{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .share-btn.alt:hover{border-color:#5A5A5A}
+  .share-btn.done{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .team{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+  .team h3{font-size:17px;font-weight:800;margin:0 0 6px}
+  .team p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .vs{border-color:var(--accent-2)}
+  .vs-intro{font-size:14.5px;margin:0 0 22px}
+  .vs-intro b{color:var(--accent-2)}
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+  .vs-grid > div{background:var(--panel-2);border-radius:10px;padding:14px}
+  .vs-who{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .vs-grid b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+  .vs-grid p{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+  .vs-note{font-size:14.5px;margin:0}
   /* Champ piège anti-bot : invisible pour les humains, rempli par les bots */
   .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
   @media(max-width:520px){
@@ -198,6 +218,7 @@
     .q-text{font-size:20px}
     .profile .p-name{font-size:25px}
     .card{padding:20px}
+    .vs-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -206,6 +227,7 @@
 
   <!-- Écran 0 : accueil -->
   <section class="screen on" id="s-intro">
+    <div class="card vs vs-intro" id="vsIntro" style="display:none">La personne qui t'a envoyé ce lien a fait le diagnostic. Son profil : <b id="vsIntroName"></b>. Fais le tien en 3 minutes, puis comparez.</div>
     <span class="badge">Diagnostic gratuit · 10 questions · 3 minutes</span>
     <h1>Tes équipes saisissent <span class="grad">tout deux fois ?</span></h1>
     <p class="lede">Le problème n'est pas ton CRM. C'est tout ce qui n'y est pas branché. En 10 questions, tu sais où ça fuit et par quoi commencer.</p>
@@ -288,6 +310,15 @@
 
   <!-- Écran 12 : résultat, teaser visible, détail débloqué par l'email -->
   <section class="screen" id="s-result">
+    <div class="card vs" id="vsResult" style="display:none">
+      <div class="eyebrow">Vos deux profils</div>
+      <div class="vs-grid">
+        <div><span class="vs-who">Toi</span><b id="vsMe"></b><p id="vsMeCeil"></p></div>
+        <div><span class="vs-who">La personne qui t'a envoyé le lien</span><b id="vsThem"></b><p id="vsThemCeil"></p></div>
+      </div>
+      <p class="vs-note" id="vsNote"></p>
+    </div>
+
     <div class="card profile">
       <div class="eyebrow">Ton profil</div>
       <div class="p-name" id="rName"></div>
@@ -326,6 +357,23 @@
 
     <div class="card sent" id="sent" style="display:none">
       <b>C'est envoyé.</b> <span id="sentTo"></span> Si tu ne le vois pas d'ici 5 minutes, regarde dans tes spams ou tes promotions.
+    </div>
+
+    <div class="card share" id="share">
+      <div class="eyebrow">Partage ton profil</div>
+      <p class="share-lead">Seulement le nom de ton profil et ce qu'il veut dire. Ni score, ni coût, ni nom d'entreprise.</p>
+      <div class="share-row">
+        <a class="share-btn" id="shareLinkedin" href="https://florianmarin.me/diagnostic/" target="_blank" rel="noopener">Partager sur LinkedIn</a>
+        <button class="share-btn alt" id="shareCopy" type="button">Copier le lien</button>
+      </div>
+      <div class="team">
+        <h3>Compare avec ton équipe</h3>
+        <p>Envoie le diagnostic à ton Head of Sales, à ton RevOps ou à un commercial. À la fin, il verra son profil à côté du tien. Un dirigeant et un RevOps voient rarement la même donnée : 50 % des CRO jugent leur donnée CRM fiable, 80 % des RevOps la jugent mauvaise (Pavilion).</p>
+        <div class="share-row">
+          <button class="share-btn" id="teamCopy" type="button">Copier le lien pour mon équipe</button>
+          <a class="share-btn alt" id="teamMail" href="mailto:">Envoyer par email</a>
+        </div>
+      </div>
     </div>
 
     <div class="locked" id="full" aria-hidden="true">
@@ -476,7 +524,7 @@ var DIAG = {
   ],
   profiles: {
     saisie: {
-      name: 'Le CRM-tableur',
+      name: 'Le CRM-tableur', slug: 'crm-tableur',
       ceil: "Ton CRM sert de tableur : tout y entre à la main.",
       ceilText: "Chaque info commerciale passe par un clavier. Le compte rendu, le montant, le statut, puis la même chose dans l'outil de facturation. Ton CRM est juste le jour où quelqu'un a eu le temps, et faux le reste de la semaine.",
       cost: "Tes commerciaux font de la saisie au lieu de vendre. Et comme tout repose sur leur discipline, la donnée se dégrade dès que le trimestre est chargé : exactement quand tu en as le plus besoin.",
@@ -495,7 +543,7 @@ var DIAG = {
       }
     },
     flux: {
-      name: 'La stack spaghetti',
+      name: 'La stack spaghetti', slug: 'stack-spaghetti',
       ceil: "Tes outils sont reliés par des bouts de ficelle.",
       ceilText: "Des exports CSV, un Zap monté un vendredi soir, un script que personne n'ose ouvrir. Ça marche, jusqu'au jour où un champ change de nom. Et tu l'apprends trois semaines plus tard, quand un chiffre ne colle plus.",
       cost: "Chaque nouvel outil ajoute des liens fragiles. À 20 personnes, ça se gère. À 100, tu passes plus de temps à réparer la plomberie qu'à t'en servir, et plus personne ne croit les chiffres.",
@@ -514,7 +562,7 @@ var DIAG = {
       }
     },
     auto: {
-      name: "L'Ops fantôme",
+      name: "L'Ops fantôme", slug: 'ops-fantome',
       ceil: "Rien ne tourne sans la personne qui connaît le fichier.",
       ceilText: "Le forecast, les assignations, les relances : tout passe par quelqu'un (peut-être toi). Le jour où cette personne est en vacances, le lundi matin s'arrête.",
       cost: "Tu paies un profil senior à copier-coller des exports. Et tes décisions se prennent sur des chiffres qui ont déjà une semaine de retard.",
@@ -533,7 +581,7 @@ var DIAG = {
       }
     },
     adoption: {
-      name: "Le CRM qu'on contourne",
+      name: "Le CRM qu'on contourne", slug: 'crm-contourne',
       ceil: "Ton équipe travaille à côté du CRM.",
       ceilText: "Le vrai pipe vit dans un Sheet, un Notion ou la tête des commerciaux. Le CRM, on le remplit le vendredi parce que tu le demandes. Résultat : il dit ce qui s'est passé, pas ce qui se passe.",
       cost: "Tu pilotes à l'aveugle. Un commercial part, son pipe part avec lui. Et chaque recrue reprend les mauvaises habitudes en une semaine.",
@@ -552,7 +600,7 @@ var DIAG = {
       }
     },
     solide: {
-      name: 'La stack branchée',
+      name: 'La stack branchée', slug: 'stack-branchee',
       ceil: "Ta stack tourne. Ton plafond est ailleurs.",
       ceilText: "Tes outils se parlent et ton équipe vit dans le CRM. Il reste sûrement une ou deux saisies à la main : celles que tu ne vois plus, parce qu'elles sont devenues normales.",
       cost: "Ici, le risque n'est pas la panne, c'est l'empilement. Chaque outil ajouté sans règle recrée de la ressaisie.",
@@ -668,6 +716,11 @@ function diagPrompt(r, sizeId, crmId){
     {id: 'revops', label: "Un RevOps ou Sales Ops en poste"},
     {id: 'recrute', label: "On recrute un RevOps"}
   ];
+  // Partage : la page publique du profil (générée par _n8n/build-profils.mjs) et le lien d'équipe ?vs=<profil>.
+  // Le lien ne transporte que la clé du profil : aucune donnée personnelle.
+  var SITE = 'https://florianmarin.me';
+  var VS = (function(){ var m = /[?&]vs=([a-z]+)/.exec(location.search); return m && DIAG.profiles[m[1]] ? m[1] : null; })();
+  if(VS){ $('vsIntroName').textContent = '« '+DIAG.profiles[VS].name+' »'; $('vsIntro').style.display = 'block'; }
   var SMALL = ['lt20', '20-50']; // sous 50 personnes : pas de prise de rendez-vous, la newsletter suffit
   var answers = {}, size = null, crm = null, ops = null, hoursTouched = false;
   var step = 0, started = false, completed = false, leadSent = false, result = null;
@@ -797,13 +850,29 @@ function diagPrompt(r, sizeId, crmId){
     $('finalOffer').style.display = small ? 'none' : 'block';
     $('finalSmall').style.display = small ? 'block' : 'none';
     $('rAgentOffer').style.display = small ? 'none' : 'block';
+    var profileUrl = SITE+'/diagnostic/profil/'+p.slug+'/';
+    var teamUrl = SITE+'/diagnostic/?vs='+r.profileKey;
+    $('shareLinkedin').href = 'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(profileUrl);
+    $('shareCopy').dataset.url = profileUrl;
+    $('teamCopy').dataset.url = teamUrl;
+    $('teamMail').href = 'mailto:?subject='+encodeURIComponent('Le diagnostic ressaisie : on compare nos profils ?')+
+      '&body='+encodeURIComponent("J'ai fait ce diagnostic en 3 minutes. Mon profil : « "+p.name+" ». Fais le tien, on compare :\n"+teamUrl);
+    if(VS){
+      var them = DIAG.profiles[VS];
+      $('vsMe').textContent = p.name; $('vsMeCeil').textContent = p.ceil;
+      $('vsThem').textContent = them.name; $('vsThemCeil').textContent = them.ceil;
+      $('vsNote').textContent = VS === r.profileKey
+        ? "Même profil : vous voyez le même plafond. Le premier agent ci-dessous est un bon point de départ commun."
+        : "Deux profils différents : vous ne voyez pas la même stack. Mettez vos deux plafonds côte à côte avant de choisir par où commencer.";
+      $('vsResult').style.display = 'block';
+    }
     $('rHiring').textContent = ops === 'recrute' ? "Tu recrutes un RevOps : avant de publier l'offre, regarde lesquelles de ses tâches des agents peuvent reprendre. " : '';
   }
 
   $('seeResult').addEventListener('click', function(){
     result = diagCompute(answers, { people: $('people').value, hours: $('hours').value });
     renderResult(result);
-    if(!completed){ completed = true; track('Diagnostic Completed', { profil: result.profile.name, score: result.score }); }
+    if(!completed){ completed = true; track('Diagnostic Completed', { profil: result.profile.name, score: result.score, vs: VS || 'aucun' }); }
     show('s-result');
     setTimeout(function(){ $('firstName').focus({preventScroll:true}); }, 400);
   });
@@ -854,6 +923,17 @@ function diagPrompt(r, sizeId, crmId){
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
     track('Prompt Copied', { prompt: 'diagnostic-' + result.profileKey });
   });
+
+  function copyLink(btn, label){
+    var url = btn.dataset.url;
+    function ok(){ btn.textContent = 'Lien copié'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 2200); }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function(){ window.prompt('Copie ce lien :', url); });
+    else window.prompt('Copie ce lien :', url);
+  }
+  $('shareLinkedin').addEventListener('click', function(){ track('Diagnostic Share', { via: 'linkedin', profil: result.profile.name }); });
+  $('shareCopy').addEventListener('click', function(){ copyLink(this, 'Copier le lien'); track('Diagnostic Share', { via: 'lien', profil: result.profile.name }); });
+  $('teamCopy').addEventListener('click', function(){ copyLink(this, 'Copier le lien pour mon équipe'); track('Diagnostic Share', { via: 'equipe-lien', profil: result.profile.name }); });
+  $('teamMail').addEventListener('click', function(){ track('Diagnostic Share', { via: 'equipe-email', profil: result.profile.name }); });
 
   $('book').addEventListener('click', function(){ track('Calendly Click', { location: 'diagnostic' }); });
 

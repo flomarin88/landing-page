@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkPaths } from './check-paths.mjs';
 import { slackCall } from './build-slack.mjs';
+// Régénère les pages de partage des profils (diagnostic/profil/) depuis le même bloc DIAG.
+import './build-profils.mjs';
 
 // Chemins d'assets (relatif ou URL complète, jamais « /assets/… ») et Umami limité à la prod. Le build échoue sinon.
 const badPaths = checkPaths();
