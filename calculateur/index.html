@@ -148,7 +148,7 @@
     <h2 id="offerTitle">Ta tâche la plus coûteuse se supprime souvent en 7 jours.</h2>
     <p>Le Premier Agent : en 7 jours, je mets en production un agent qui reprend la tâche qui te coûte le plus, je décortique tes autres tâches Ops et je chiffre la suite. Prix fixe, crédité à 100 % sur le Sprint si tu signes sous 30 jours. Pas en production le vendredi : remboursé.</p>
     <div class="reason"><b>Capacité réelle :</b> je travaille seul, 2 Premiers Agents par mois au maximum.</div>
-    <a class="cta-btn" id="book" href="https://calendly.com/florian-marin/revops-sprint-discovery" target="_blank" rel="noopener">Envoie-moi ta fiche de poste · 20 min →</a>
+    <a class="cta-btn" id="book" data-loc="calculateur" href="https://calendly.com/florian-marin/revops-sprint-discovery" target="_blank" rel="noopener">Envoie-moi ta fiche de poste · 20 min →</a>
     <p style="margin:12px auto 0;font-size:13px">En 20 minutes, on regarde tes tâches Ops ligne par ligne et je te dis lesquelles des agents peuvent reprendre.</p>
   </div>
 
@@ -284,6 +284,8 @@
   addBtn.addEventListener('click', addTask);
   addTask(); addTask(); addTask();
 
+  // Calendly : UTM relus par n8n à la réservation (« Provenance » dans Attio et Slack).
+  (function(){ var a = document.getElementById('book'); try { var u = new URL(a.href); u.searchParams.set('utm_source', 'florianmarin.me'); u.searchParams.set('utm_medium', 'calculateur'); u.searchParams.set('utm_content', 'calculateur'); a.href = u.toString(); } catch (e) {} })();
   document.getElementById('book').addEventListener('click', function(){ track('Calendly Click', { location: 'calculateur' }); });
 
   document.getElementById('mailForm').addEventListener('submit', function(e){

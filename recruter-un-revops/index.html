@@ -398,8 +398,11 @@ footer a:hover{color:#fff}
     // Umami : clics Calendly, avec la section d'origine (data-loc, préfixe « guide- »).
     (function () {
       function track(name, props) { if (window.umami) window.umami.track(name, props); }
-      document.querySelectorAll('a[href*="calendly.com"]').forEach(function (a) {
-        a.addEventListener('click', function () { track('Calendly Click', { location: a.dataset.loc || 'guide-autre' }); });
+      // Calendly : la section d'origine part dans Umami (Calendly Click) et en UTM dans l'URL, relue par n8n à la réservation.
+      document.querySelectorAll('a[href*="calendly.com/florian-marin"]').forEach(function (a) {
+        var loc = a.dataset.loc || 'guide-autre';
+        try { var u = new URL(a.href); u.searchParams.set('utm_source', 'florianmarin.me'); u.searchParams.set('utm_medium', 'guide'); u.searchParams.set('utm_content', loc); a.href = u.toString(); } catch (e) {}
+        a.addEventListener('click', function () { track('Calendly Click', { location: loc }); });
       });
     })();
   </script>

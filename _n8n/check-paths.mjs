@@ -2,6 +2,7 @@
 // jamais « /assets/... » (cassé dès qu'on ouvre la page en fichier local ou hors racine).
 // Vérifie aussi que le script Umami ne compte que la production (data-domains="florianmarin.me") : sans lui,
 // les pages ouvertes en local (file:///Users/…) ou en preview remontent dans les stats.
+// Les liens Calendly : data-loc sur chaque bouton, UTM posés sur chaque page.
 // Et le SEO : canonical ou noindex sur chaque page servie, cohérence avec sitemap.xml, JSON-LD valide.
 // Lancé par build.mjs (le build échoue), ou seul : node _n8n/check-paths.mjs
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -70,6 +71,16 @@ export function checkPaths() {
       if (PRICE.test(line)) errors.push(`${relative(root, file)}:${i + 1}  prix interdit sur le site (donné en appel) : ${line.trim().slice(0, 100)}`);
     });
   }
+  // Calendly : chaque bouton porte data-loc (section d'origine, envoyée à Umami) et chaque page qui en a un
+  // pose les UTM (utm_content), que n8n relit à la réservation. Sans ça, une réservation n'a plus de provenance.
+  for (const file of served) {
+    const html = readFileSync(file, 'utf8');
+    const rel = relative(root, file);
+    for (const m of html.matchAll(/<a\b[^>]*href="https:\/\/calendly\.com\/florian-marin[^"]*"[^>]*>/g)) {
+      if (!/\sdata-loc="[^"]+"/.test(m[0])) errors.push(`${rel}  lien Calendly sans data-loc : ${m[0].slice(0, 100)}`);
+    }
+    if (html.includes('calendly.com/florian-marin') && !html.includes('utm_content')) errors.push(`${rel}  liens Calendly sans UTM (utm_content) : la réservation n'aura pas de provenance`);
+  }
   return errors.concat(checkSeo(htmlFiles(root)));
 }
 
@@ -79,5 +90,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(errors.join('\n'));
     process.exit(1);
   }
-  console.log('chemins d\'assets, Umami prod seulement, canonical/noindex/sitemap, aucun prix : OK');
+  console.log('chemins d\'assets, Umami prod seulement, canonical/noindex/sitemap, aucun prix, provenance Calendly : OK');
 }

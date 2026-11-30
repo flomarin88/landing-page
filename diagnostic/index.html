@@ -433,7 +433,7 @@
             <div class="reason"><b>Capacité réelle :</b> je travaille seul, 2 Premiers Agents par mois au maximum.</div>
             <div class="reason"><b>Chaque semaine compte :</b> <span id="rWeekly"></span> qui partent en ressaisie.</div>
           </div>
-          <a class="cta-btn" id="book" href="https://calendly.com/florian-marin/revops-sprint-discovery" target="_blank" rel="noopener">Envoie-moi ta fiche de poste · 20 min →</a>
+          <a class="cta-btn" id="book" data-loc="diagnostic" href="https://calendly.com/florian-marin/revops-sprint-discovery" target="_blank" rel="noopener">Envoie-moi ta fiche de poste · 20 min →</a>
           <p class="micro">En 20 minutes, on regarde tes tâches Ops ligne par ligne et je te dis franchement lesquelles des agents peuvent reprendre. <a href="../value-assets/methode-fiche-de-poste/" target="_blank" rel="noopener">Voir la méthode en 4 étapes</a>.</p>
         </div>
         <div id="finalSmall" style="display:none">
@@ -947,7 +947,12 @@ function diagPrompt(r, sizeId, crmId){
   $('teamCopy').addEventListener('click', function(){ copyLink(this, 'Copier le lien pour mon équipe'); track('Diagnostic Share', { via: 'equipe-lien', profil: result.profile.name }); });
   $('teamMail').addEventListener('click', function(){ track('Diagnostic Share', { via: 'equipe-email', profil: result.profile.name }); });
 
-  $('book').addEventListener('click', function(){ track('Calendly Click', { location: 'diagnostic' }); });
+  // Calendly : UTM relus par n8n à la réservation ; utm_term porte le profil (rien d'autre : ni score ni coût).
+  $('book').addEventListener('click', function(){
+    var a = this;
+    try { var u = new URL(a.href); u.searchParams.set('utm_source', 'florianmarin.me'); u.searchParams.set('utm_medium', 'diagnostic'); u.searchParams.set('utm_content', 'diagnostic'); if (result) u.searchParams.set('utm_term', result.profileKey); a.href = u.toString(); } catch (e) {}
+    track('Calendly Click', { location: 'diagnostic' });
+  });
 
   // Abandon : où les gens décrochent (au mieux, envoyé quand l'onglet passe en arrière-plan).
   var abandonSent = false;

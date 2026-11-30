@@ -352,7 +352,8 @@
         `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${icon}<span>${label}</span></a>`);
     }
 
-    add('primary', ic.cal, 'Envoie-moi ta fiche de poste', CONFIG.calendly);
+    // UTM sur le bouton seulement (le QR code garde l'URL nue) : n8n les relit à la réservation.
+    add('primary', ic.cal, 'Envoie-moi ta fiche de poste', CONFIG.calendly + '?utm_source=florianmarin.me&utm_medium=vcard&utm_content=vcard');
     A.lastElementChild.addEventListener('click', () => window.umami && umami.track('Calendly Click', { location: 'vcard' }));
     add('ghost', ic.mail, 'Email', 'mailto:' + CONFIG.email);
     if (CONFIG.linkedin && !CONFIG.linkedin.includes('XXXX')) add('ghost', ic.li, 'LinkedIn', CONFIG.linkedin);

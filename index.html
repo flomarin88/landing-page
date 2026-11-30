@@ -179,6 +179,7 @@ nav .btn{padding:10px 18px;font-size:.9rem}
 .proof s{font-size:.95rem;font-weight:500;color:#8a8a8a;text-decoration-color:var(--accent);text-decoration-thickness:2px;margin-right:6px}
 .proof p{font-size:.84rem;color:var(--muted-light);margin-top:8px}
 .proof .src{font-size:.74rem;color:#8a8a8a;padding:0 24px 18px}
+.proof .bridge{color:var(--muted-light);font-weight:600}
 /* blocks */
 .block{padding:96px 0}
 .block.alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -205,6 +206,8 @@ nav .btn{padding:10px 18px;font-size:.9rem}
 .step .fine{font-size:.82rem;color:var(--muted-dark);margin-top:12px}
 .guarantee{margin-top:24px;border-left:4px solid var(--accent);background:var(--paper-2);padding:20px 24px;border-radius:0 var(--r) var(--r) 0}
 .guarantee b{display:block;margin-bottom:6px}
+.anchor{margin-top:24px;padding:18px 22px;border:1px solid var(--line);border-radius:var(--r);font-size:.95rem}
+.anchor a{color:var(--accent-hover);font-weight:600;white-space:nowrap}
 .guarantee em{color:#333}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px;align-items:start}
 .why ul{list-style:none;display:flex;flex-direction:column;gap:18px}
@@ -229,6 +232,8 @@ nav .btn{padding:10px 18px;font-size:.9rem}
 .final h2{font-size:clamp(1.8rem,3.6vw,2.6rem);max-width:22ch;margin:0 auto 18px}
 .final p{color:var(--muted-light);max-width:56ch;margin:0 auto 30px}
 .final .micro{color:#9a9a9a}
+.final .nojd{font-size:.92rem;margin:18px auto 0}
+.final .nojd a{color:var(--accent-2)}
 footer{background:var(--ink);color:#9a9a9a;border-top:1px solid #333;padding:28px 0;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none;margin-left:18px}
@@ -320,7 +325,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="proof">
       <div class="wrap"><ul><li><b><s>7 min 30</s><span class="vh"> → </span><span class="gradient">40&nbsp;s</span></b><p>par vente saisie. Médiane de septembre, 290 ventes chronométrées.</p></li><li><b>0 tableur</b><p>19 onglets Sheets et 25 CSV du lundi, remplacés.</p></li><li><b>+11&nbsp;000 tests</b><p>automatisés derrière les agents en production.</p></li><li><b>1 cron à 7&nbsp;h</b><p>remplace la matinée à 5 personnes qui préparait les appels du lundi.</p></li></ul></div>
-      <div class="wrap"><p class="src">Résultats d'un réseau de ~60 points de vente franchisés, client depuis mai 2026.</p></div>
+      <div class="wrap"><p class="src">Résultats d'un réseau de ~60 points de vente franchisés, client depuis mai 2026. <span class="bridge">Chez toi, remplace «&nbsp;vente&nbsp;» par «&nbsp;deal&nbsp;» et «&nbsp;prime&nbsp;» par «&nbsp;commission&nbsp;»&nbsp;: c'est la même ressaisie.</span></p></div>
     </div>
   </header>
 
@@ -365,6 +370,7 @@ footer a:hover{color:#fff}
         </div>
         <div>
           <ul class="week"><li><b>Lundi · Décortiquer</b><span>Deux heures avec toi et l'équipe sur la fiche de poste, ou sur le travail Ops actuel. Le soir, tu signes le périmètre de l'agent.</span></li><li><b>Mardi à jeudi · Construction</b><span>Je code et je teste sur tes vraies données. Tu vois l'avancement chaque jour.</span></li><li><b>Vendredi · Mise en production</b><span>L'agent tourne. Passation à l'équipe, remise de la fiche annotée et du Sprint chiffré.</span></li></ul>
+          <p class="anchor"><b>Face à un recrutement&nbsp;:</b> un premier RevOps coûte 45 à 90&nbsp;k€ brut par an, et il faut 45 à 75 jours pour le trouver, avant son préavis. Le Premier Agent tourne en 7&nbsp;jours, ou je te rembourse. <a href="recruter-un-revops/#cout">D'où viennent ces chiffres →</a></p>
           <div class="guarantee"><b>La Garantie Vendredi</b><em>«&nbsp;Si l'agent n'est pas en production vendredi, selon le périmètre signé lundi, je te rembourse intégralement.&nbsp;»</em></div>
           <p class="scarce">Je travaille seul, sans sous-traitant&nbsp;: 2 Premiers Agents par mois au maximum, et un seul Sprint à la fois.</p>
           <p class="after">Et après&nbsp;? Le Sprint Fiche de Poste&nbsp;: 6 semaines, 8 à 10 agents, à prix fixe, garantie Go-Live. Le Premier Agent est déduit à 100&nbsp;% si tu signes sous 30&nbsp;jours. Sinon, tu gardes l'agent et la fiche, sans engagement.</p>
@@ -425,6 +431,7 @@ footer a:hover{color:#fff}
       <h2>Envoie-moi ta fiche de poste.</h2>
       <p>En 20 minutes, on la regarde ligne par ligne. Je te dis lesquelles de ses tâches des agents peuvent reprendre, et ce qu'elles te coûtent aujourd'hui.</p>
       <a class="btn btn-accent" href="https://calendly.com/florian-marin/revops-sprint-discovery" data-loc="final" target="_blank" rel="noopener">Réserver 20 minutes</a>
+      <p class="nojd">Pas encore de fiche de poste&nbsp;? Viens avec ce que ton équipe fait le lundi matin, ou pars de <a href="fiche-de-poste-revops/">la fiche type</a>.</p>
       <p class="micro">Le Premier Agent · Un agent en production en 7&nbsp;jours · Crédité sur le Sprint</p>
     </div>
   </section>
@@ -437,11 +444,14 @@ footer a:hover{color:#fff}
   </footer>
 
   <script>
-    // Umami : clics Calendly, avec la section d'origine (data-loc).
+    // Calendly : la section d'origine (data-loc) part dans Umami (Calendly Click) et dans l'URL en UTM,
+    // que n8n relit à la réservation (« Provenance » dans la note Attio et dans Slack).
     (function () {
       function track(name, props) { if (window.umami) window.umami.track(name, props); }
-      document.querySelectorAll('a[href*="calendly.com"]').forEach(function (a) {
-        a.addEventListener('click', function () { track('Calendly Click', { location: a.dataset.loc || 'autre' }); });
+      document.querySelectorAll('a[href*="calendly.com/florian-marin"]').forEach(function (a) {
+        var loc = a.dataset.loc || 'autre';
+        try { var u = new URL(a.href); u.searchParams.set('utm_source', 'florianmarin.me'); u.searchParams.set('utm_medium', 'accueil'); u.searchParams.set('utm_content', loc); a.href = u.toString(); } catch (e) {}
+        a.addEventListener('click', function () { track('Calendly Click', { location: loc }); });
       });
     })();
   </script>

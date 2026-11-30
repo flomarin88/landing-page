@@ -147,6 +147,7 @@
     #titlechip .v{font-size:15px;}
   }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5e14483e-d3dc-4855-90ee-d3461fc6dcc2" data-domains="florianmarin.me"></script>
 </head>
 <body>
 <div id="viewport">
@@ -439,7 +440,7 @@
     <div class="node cta" id="n-cta" style="left:2500px;top:445px;width:280px;">
       <div class="n">20 minutes</div><div class="t">Envoie-moi ta fiche de poste</div>
       <div class="s">je te montre quelles tâches des agents peuvent faire en 6 semaines</div>
-      <a class="ctalink" href="https://calendly.com/florian-marin/revops-sprint-discovery" target="_blank" rel="noopener">Réserver 20 minutes →</a>
+      <a class="ctalink" data-loc="methode" href="https://calendly.com/florian-marin/revops-sprint-discovery" target="_blank" rel="noopener">Réserver 20 minutes →</a>
     </div>
     <div class="node cta" id="n-entry" style="left:2500px;top:600px;width:280px;">
       <span class="badge">pour commencer</span>
@@ -478,6 +479,13 @@
 <script>
 const EMBED = window.self !== window.top || new URLSearchParams(location.search).has('embed');
 if (EMBED) document.body.classList.add('embed');
+
+// Calendly : Umami (methode, ou methode-embed dans l'iframe de l'accueil) et UTM relus par n8n à la réservation.
+document.querySelectorAll('a[href*="calendly.com/florian-marin"]').forEach(function (a) {
+  var loc = EMBED ? 'methode-embed' : 'methode';
+  try { var u = new URL(a.href); u.searchParams.set('utm_source', 'florianmarin.me'); u.searchParams.set('utm_medium', 'methode'); u.searchParams.set('utm_content', loc); a.href = u.toString(); } catch (e) {}
+  a.addEventListener('click', function () { if (window.umami) window.umami.track('Calendly Click', { location: loc }); });
+});
 
 const W = () => window.innerWidth, H = () => window.innerHeight;
 const world = document.getElementById('world');
